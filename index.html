@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amiral Conseiller Travel – Billets d'avion, visas et voyages</title>
+<meta name="description" content="Amiral Conseiller Travel : billets d'avion à moindre coût, visas de travail, conseils et accompagnement pour vos démarches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#accueil"><span class="logo">A</span><span>Amiral Conseiller<small>Travel</small></span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <nav id="nav">
+    <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#actualite">Actualité</a><a href="#contact" class="cta">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section id="accueil" class="view">
+  <div class="hero">
+    <canvas id="traffic" aria-hidden="true"></canvas>
+    <div class="hero-txt">
+      <h1>Voyagez en toute confiance. <span>Nous nous occupons du reste.</span></h1>
+      <p>Billets d'avion à moindre coût, visas de travail et conseils pour toutes vos démarches, de la première question à l'arrivée.</p>
+      <div class="btns"><a class="btn red" href="#services">Voir nos services</a><a class="btn ghost" href="#contact">Parler à un conseiller</a></div>
+    </div>
+    <div class="airlines"><b>Compagnies partenaires</b><span>Qatar Airways</span><span>Turkish Airlines</span><span>Emirates</span><span>Ethiopian Airlines</span><span>Air France</span><span>Royal Air Maroc</span></div>
+  </div>
+  <div class="wrap quick">
+    <a href="#services"><h3>Billets d'avion</h3><p>Tarifs compétitifs vers l'Europe, l'Amérique, le Canada et l'Asie.</p></a>
+    <a href="#services"><h3>Visas de travail</h3><p>8 destinations ouvertes, dossier suivi avec vous.</p></a>
+    <a href="#contact"><h3>Assistance 24h/24, 7j/7</h3><p>Une question ? Écrivez-nous sur WhatsApp.</p></a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="view">
+  <div class="wrap">
+    <h2>Nos services</h2>
+    <p class="lead">Trois façons de partir, une seule équipe pour vous accompagner.</p>
+    <div class="svc">
+      <article><h3>Vente de billets d'avion</h3><p>Billets à moindre coût avec six compagnies partenaires, pour voyager vers l'Europe, l'Amérique et l'Amérique latine, le Canada ou l'Asie.</p></article>
+      <article><h3>Visa et conseils</h3><p>Nous vous guidons dans vos démarches : liste des documents, préparation du dossier, suivi de la procédure.</p></article>
+      <article><h3>Voyages et assurance</h3><p>Voyages touristiques, guide et assistance sur place, assurance voyage et circuits pour des séjours réussis.</p></article>
+    </div>
+    <h2 class="sub">Billets d'avion du moment</h2>
+    <p class="lead">Offres à jour, réservation directe sur WhatsApp.</p>
+    <div class="tickets" id="tickets"></div>
+    <h2 class="sub">Visas de travail : destinations ouvertes</h2>
+    <p class="lead">Cliquez sur une destination pour voir l'affiche complète : documents, conditions et modalités de paiement.</p>
+    <div class="dest" id="dest"></div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section id="apropos" class="view">
+  <div class="wrap about">
+    <div>
+      <h2>À propos</h2>
+      <p class="lead">Amiral Conseil SARL, sous la marque Amiral Conseiller Travel, aide chaque client à transformer un projet de voyage ou de travail à l'étranger en démarche concrète.</p>
+      <p>Notre promesse tient en une phrase : « Votre rêve, notre mission ». Nous expliquons chaque étape, nous annonçons les frais et les documents à l'avance, et nous restons joignables tout au long du dossier.</p>
+      <ul class="vals">
+        <li><b>Clarté</b> Tarifs, délais et documents annoncés dès le départ.</li>
+        <li><b>Accompagnement</b> Un interlocuteur pour votre dossier, de A à Z.</li>
+        <li><b>Disponibilité</b> Assistance 24h/24 et 7j/7.</li>
+      </ul>
+    </div>
+    <div class="stats">
+      <div><strong data-n="8">0</strong><span>destinations de visa de travail</span></div>
+      <div><strong data-n="6">0</strong><span>compagnies aériennes partenaires</span></div>
+      <div><strong data-n="24">0</strong><span>heures sur 24 d'assistance</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITE -->
+<section id="actualite" class="view">
+  <div class="wrap">
+    <h2>Actualité</h2>
+    <p class="lead">Nouvelles destinations, offres du moment et départs réussis.</p>
+    <div class="news">
+      <article class="big" data-img="img8.jpg"><img src="img/img8.jpg" alt="Affiche visa de travail Albanie" loading="lazy"><div><h3>Bonne nouvelle : nouveaux partenaires en Albanie</h3><p>Postes disponibles à Tirana : livreur, agent d'entretien et de nettoyage, magasinier, ouvrier d'usine.</p></div></article>
+      <article data-img="img7.jpg"><img src="img/img7.jpg" alt="Affiche visa de travail Portugal" loading="lazy"><div><h3>Visa de travail Portugal</h3><p>Contrat de travail d'un an, avec les modalités de paiement détaillées sur l'affiche.</p></div></article>
+      <article data-img="img6.jpg"><img src="img/img6.jpg" alt="Affiche visa de travail Biélorussie" loading="lazy"><div><h3>Biélorussie : aucun paiement à l'avance</h3><p>Une nouvelle opportunité professionnelle, conditions et documents à consulter.</p></div></article>
+    </div>
+    <h2 class="sub">Ils sont partis</h2>
+    <p class="lead">Quelques visas obtenus par nos clients.</p>
+    <div class="proof">
+      <img src="img/img9.jpg" alt="Visa obtenu" data-img="img9.jpg" loading="lazy"><img src="img/img10.jpg" alt="Visa obtenu" data-img="img10.jpg" loading="lazy"><img src="img/img11.jpg" alt="Visa obtenu" data-img="img11.jpg" loading="lazy"><img src="img/img12.jpg" alt="Visa obtenu" data-img="img12.jpg" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="view">
+  <div class="wrap cont">
+    <div>
+      <h2>Contact</h2>
+      <p class="lead">Dites-nous où vous voulez aller. Nous vous répondons avec les prochaines étapes.</p>
+      <a class="phone" href="tel:+905391118804">+90 539 111 8804</a>
+      <a class="btn red" href="https://wa.me/905391118804" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      <p class="small">Assistance 24h/24, 7j/7.</p>
+    </div>
+    <div class="form" id="form">
+      <label>Votre nom<input name="nom" required autocomplete="name"></label>
+      <label>Votre projet
+        <select name="projet"><option>Billet d'avion</option><option>Visa de travail</option><option>Voyage touristique</option><option>Autre demande</option></select>
+      </label>
+      <label>Votre message<textarea name="msg" rows="4" placeholder="Destination, dates, questions…"></textarea></label>
+      <button class="btn red" type="button" id="send">Envoyer par WhatsApp</button>
+      <p class="small" id="ok" hidden>WhatsApp s'ouvre avec votre message prêt à envoyer.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Amiral Conseil SARL – Votre rêve, notre mission.</span><a href="#contact">+90 539 111 8804</a></footer>
+<div class="lb" id="lb" hidden><button aria-label="Fermer">×</button><img alt=""></div>
+<script src="js/traffic.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

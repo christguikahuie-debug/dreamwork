@@ -1,0 +1,69 @@
+{
+ "tickets": [],
+ "visas": [
+  {
+   "id": "v1",
+   "flag": "🇵🇪",
+   "country": "Pérou",
+   "price": "2 800 000 F CFA",
+   "desc": "Procédure : 2 mois 15 jours",
+   "image": "img/img2.jpg"
+  },
+  {
+   "id": "v2",
+   "flag": "🇧🇷",
+   "country": "Brésil",
+   "price": "Voir l'affiche",
+   "desc": "Restauration, vente, 3 ans de contrat",
+   "image": "img/img3.jpg"
+  },
+  {
+   "id": "v3",
+   "flag": "🇲🇺",
+   "country": "Île Maurice",
+   "price": "Voir l'affiche",
+   "desc": "Travail et résidence, 3 ans de contrat",
+   "image": "img/img3.jpg"
+  },
+  {
+   "id": "v4",
+   "flag": "🇷🇸",
+   "country": "Serbie",
+   "price": "2 000 000 F CFA",
+   "desc": "Belgrade, paiement échelonné",
+   "image": "img/img4.jpg"
+  },
+  {
+   "id": "v5",
+   "flag": "🇦🇪",
+   "country": "Dubaï",
+   "price": "1 500 000 F CFA",
+   "desc": "Livraison, restauration, nettoyage",
+   "image": "img/img5.jpg"
+  },
+  {
+   "id": "v6",
+   "flag": "🇧🇾",
+   "country": "Biélorussie",
+   "price": "2 000 000 F CFA",
+   "desc": "Aucun paiement à l'avance",
+   "image": "img/img6.jpg"
+  },
+  {
+   "id": "v7",
+   "flag": "🇵🇹",
+   "country": "Portugal",
+   "price": "4 000 €",
+   "desc": "Contrat de travail d'un an",
+   "image": "img/img7.jpg"
+  },
+  {
+   "id": "v8",
+   "flag": "🇦🇱",
+   "country": "Albanie",
+   "price": "2 500 000 F CFA",
+   "desc": "Tirana, procédure de 8 semaines",
+   "image": "img/img8.jpg"
+  }
+ ]
+}
