@@ -27,10 +27,25 @@
   }
 
   async function start() {
-    const me = await (await fetch('api.php?a=me')).json();
-    csrf = me.csrf;
-    if (me.auth) { data = await api('list'); $('#login').hidden = true; $('#app').hidden = false; render(); }
-    else { $('#login').hidden = false; $('#app').hidden = true; }
+    // Keep the login visible if PHP/API is unavailable instead of leaving a blank page.
+    $('#login').hidden = false;
+    $('#app').hidden = true;
+    try {
+      const response = await fetch('api.php?a=me');
+      const me = await response.json();
+      if (!response.ok || !me.csrf) throw new Error('API unavailable');
+      csrf = me.csrf;
+      if (me.auth) {
+        data = await api('list');
+        $('#login').hidden = true;
+        $('#app').hidden = false;
+        render();
+      } else {
+        $('#le').textContent = '';
+      }
+    } catch {
+      $('#le').textContent = 'Le serveur ne répond pas. Vérifiez que PHP est actif et que le mot de passe administrateur est configuré.';
+    }
   }
 
   $('#lf').onsubmit = async e => {
@@ -42,20 +57,27 @@
 
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
     tab = b.dataset.t;
-    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.tabs button').forEach(x => {
+      x.classList.toggle('on', x === b);
+      x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+    });
     render();
   });
 
   function render() {
-    const S = SCHEMA[tab], items = data[tab];
-    $('#ttl').textContent = S.title + ' (' + items.length + ')';
+    const items = data[tab];
+    updateStats();
     const list = $('#list');
     list.replaceChildren();
 
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'empty';
-      empty.textContent = 'Rien pour le moment. Cliquez sur « Ajouter ».';
+      const message = document.createElement('strong');
+      message.textContent = 'Aucune offre pour le moment';
+      const hint = document.createElement('span');
+      hint.textContent = 'Cliquez sur « Ajouter » pour créer votre première offre.';
+      empty.append(message, hint);
       list.append(empty);
       return;
     }
@@ -97,6 +119,38 @@
       row.append(edit, remove);
       list.append(row);
     });
+  }
+
+  function updateStats() {
+    const tickets = data.tickets.length;
+    const visas = data.visas.length;
+    const total = tickets + visas;
+    const visaImages = data.visas.filter(item => Boolean(item.image)).length;
+    const ticketPercent = total ? Math.round(tickets / total * 100) : 0;
+    const visaPercent = total ? 100 - ticketPercent : 0;
+    const maxTypeCount = Math.max(tickets, visas, 1);
+
+    $('#total-count').textContent = total;
+    $('#donut-total').textContent = total;
+    $('#ticket-count').textContent = tickets;
+    $('#visa-count').textContent = visas;
+    $('#visa-image-count').textContent = visaImages;
+    $('#ticket-value').textContent = tickets;
+    $('#visa-value').textContent = visas;
+    $('#ticket-share').textContent = ticketPercent + '%';
+    $('#visa-share').textContent = visaPercent + '%';
+    $('#ticket-bar').style.width = tickets / maxTypeCount * 100 + '%';
+    $('#visa-bar').style.width = visas / maxTypeCount * 100 + '%';
+    $('#offer-donut').style.background = total
+      ? `conic-gradient(var(--red) 0 ${ticketPercent}%, var(--navy2) ${ticketPercent}% 100%)`
+      : '#e8edf5';
+    $('#offer-donut').setAttribute(
+      'aria-label',
+      `Répartition des offres : ${tickets} billet${tickets > 1 ? 's' : ''} (${ticketPercent} %), ${visas} visa${visas > 1 ? 's' : ''} (${visaPercent} %).`
+    );
+    $('#analytics-note').textContent = visas
+      ? `Affiches disponibles pour ${visaImages} destination${visaImages > 1 ? 's' : ''} visa sur ${visas}.`
+      : 'Aucune destination visa publiée pour le moment.';
   }
 
   $('#list').onclick = async e => {

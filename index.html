@@ -12,7 +12,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#accueil"><span class="logo">A</span><span>Amiral Conseiller<small>Travel</small></span></a>
+  <a class="brand" href="#accueil" aria-label="Amiral Conseiller Travel, accueil"><img class="logo" src="img/logo.jpeg" alt="Amiral Conseiller Travel" width="132" height="62"></a>
   <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   <nav id="nav">
     <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#actualite">Actualité</a><a href="#contact" class="cta">Contact</a>
@@ -23,13 +23,33 @@
 <!-- ACCUEIL -->
 <section id="accueil" class="view">
   <div class="hero">
-    <canvas id="traffic" aria-hidden="true"></canvas>
+    <div class="hero-slides" role="group" aria-label="Images de la bannière" aria-roledescription="diaporama">
+      <div class="hero-slide on"><img src="img/bannier1.jpeg" alt="" fetchpriority="high"></div>
+      <div class="hero-slide"><img src="img/bannier2.jpeg" alt=""></div>
+      <div class="hero-slide"><img src="img/bannier3.jpeg" alt=""></div>
+      <div class="hero-slide"><img src="img/bannier4.jpeg" alt=""></div>
+    </div>
     <div class="hero-txt">
       <h1>Voyagez en toute confiance. <span>Nous nous occupons du reste.</span></h1>
       <p>Billets d'avion à moindre coût, visas de travail et conseils pour toutes vos démarches, de la première question à l'arrivée.</p>
       <div class="btns"><a class="btn red" href="#services">Voir nos services</a><a class="btn ghost" href="#contact">Parler à un conseiller</a></div>
     </div>
+    <div class="hero-controls" aria-label="Commandes du diaporama">
+      <button class="slide-arrow" type="button" data-slide="prev" aria-label="Image précédente">&#x2039;</button>
+      <div class="slide-dots" role="group" aria-label="Choisir une image">
+        <button class="on" type="button" data-slide="0" aria-label="Afficher l'image 1" aria-pressed="true"></button>
+        <button type="button" data-slide="1" aria-label="Afficher l'image 2" aria-pressed="false"></button>
+        <button type="button" data-slide="2" aria-label="Afficher l'image 3" aria-pressed="false"></button>
+        <button type="button" data-slide="3" aria-label="Afficher l'image 4" aria-pressed="false"></button>
+      </div>
+      <button class="slide-arrow" type="button" data-slide="next" aria-label="Image suivante">&#x203A;</button>
+      <button class="slide-pause" type="button" aria-label="Mettre le diaporama en pause">&#x275A;&#x275A;</button>
+    </div>
     <div class="airlines"><b>Compagnies partenaires</b><span>Qatar Airways</span><span>Turkish Airlines</span><span>Emirates</span><span>Ethiopian Airlines</span><span>Air France</span><span>Royal Air Maroc</span></div>
+  </div>
+  <div class="flight-animation" aria-label="Animation des trajets aériens au départ d'Abidjan">
+    <canvas id="traffic" aria-hidden="true"></canvas>
+    <p class="flight-caption">Abidjan <span>✈</span> Le monde à portée de vol</p>
   </div>
   <div class="wrap quick">
     <a href="#services"><h3>Billets d'avion</h3><p>Tarifs compétitifs vers l'Europe, l'Amérique, le Canada et l'Asie.</p></a>
@@ -122,6 +142,7 @@
 <footer><span>© 2026 Amiral Conseil SARL – Votre rêve, notre mission.</span><a href="#contact">+90 539 111 8804</a></footer>
 <div class="lb" id="lb" hidden><button aria-label="Fermer">×</button><img alt=""></div>
 <script src="js/traffic.js"></script>
+<script src="js/banner.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
