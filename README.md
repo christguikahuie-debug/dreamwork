@@ -17,3 +17,4 @@ Seul le serveur accède à la base. Garder les règles fermées :
 Elles sont enregistrées dans `img/uploads/` sur le serveur (pas dans Firebase).
 
 L'ancien code PHP est dans `_ancien_php/` (non utilisé).
+ajout dunom utilisateur

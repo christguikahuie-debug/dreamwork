@@ -617,18 +617,33 @@
           width: 120px;
         }
         .login {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto 1fr;
         }
         .login-art {
+          min-height: 280px;
+          padding: 20px 26px;
+          background:
+            linear-gradient(
+              to bottom,
+              rgba(10, 27, 61, 0.15),
+              rgba(10, 27, 61, 0.85)
+            ),
+            url("../img/img1.jpg") center top/cover;
+        }
+        .art-copy {
+          margin: 40px 0 0;
+        }
+        .art-copy h2 {
+          font-size: 1.8rem;
+          margin: 6px 0 0;
+        }
+        .art-copy p,
+        .art-foot {
           display: none;
         }
-        .login-card .brand {
-          display: flex;
-          margin-bottom: 18px;
-        }
         .login-side {
-          min-height: 100vh;
-          padding: 26px;
+          padding: 28px 26px 40px;
         }
         .main {
           padding: 30px 16px 50px;

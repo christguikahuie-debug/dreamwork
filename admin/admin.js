@@ -50,7 +50,7 @@
 
   $('#lf').onsubmit = async e => {
     e.preventDefault();
-    try { const r = await api('login', { password: $('#pw').value }); csrf = r.csrf; $('#pw').value = ''; $('#le').textContent = ''; start(); }
+    try { const r = await api('login', { username: $('#user').value.trim(), password: $('#pw').value }); csrf = r.csrf; $('#pw').value = ''; $('#le').textContent = ''; start(); }
     catch { $('#le').textContent = 'Identifiants invalides ou erreur de connexion.'; }
   };
   $('#out').onclick = async e => { e.preventDefault(); await api('logout'); start(); };

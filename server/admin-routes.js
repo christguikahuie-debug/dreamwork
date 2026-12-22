@@ -38,12 +38,14 @@ module.exports = store => {
     if (req.method !== 'POST') return erreur(res, 405, 'Méthode non autorisée.');
 
     if (action === 'login') {
-      if (egal(process.env.ADMIN_PASSWORD, corps.password ?? '')) {
+      const bonNom = egal(process.env.ADMIN_USER, corps.username ?? '');
+      const bonMotDePasse = egal(process.env.ADMIN_PASSWORD, corps.password ?? '');
+      if (bonNom && bonMotDePasse) {
         req.session = { ok: true, csrf: hasard(16) };
         return res.json({ auth: true, csrf: req.session.csrf });
       }
       await new Promise(r => setTimeout(r, 1000));
-      return erreur(res, 401, 'Mot de passe incorrect.');
+      return erreur(res, 401, 'Nom d\'utilisateur ou mot de passe incorrect.');
     }
 
     if (!req.session.ok) return erreur(res, 401, 'Connexion requise.');

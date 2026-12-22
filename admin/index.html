@@ -40,13 +40,22 @@
           <span class="eyebrow">Administration</span>
           <h1>Bon retour parmi nous</h1>
           <p class="sub">Connectez-vous pour gérer les offres du site.</p>
+          <label for="user"
+            >Nom d'utilisateur<input
+              type="text"
+              id="user"
+              autocomplete="username"
+              autocapitalize="none"
+              required
+              autofocus
+              placeholder="Saisissez votre nom d'utilisateur"
+          /></label>
           <label for="pw"
             >Mot de passe<input
               type="password"
               id="pw"
               autocomplete="current-password"
               required
-              autofocus
               placeholder="Saisissez votre mot de passe"
           /></label>
           <p class="err" id="le" role="alert" aria-live="polite"></p>
