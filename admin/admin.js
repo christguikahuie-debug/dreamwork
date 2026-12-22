@@ -20,18 +20,18 @@
     const opt = { method: 'POST', headers: { 'X-CSRF': csrf } };
     if (body instanceof FormData) opt.body = body;
     else if (body) { opt.body = JSON.stringify(body); opt.headers['Content-Type'] = 'application/json'; }
-    const r = await fetch('api.php?a=' + a + extra, opt);
+    const r = await fetch('/api/admin?a=' + a + extra, opt);
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'Erreur');
     return j;
   }
 
   async function start() {
-    // Keep the login visible if PHP/API is unavailable instead of leaving a blank page.
+    // Keep the login visible if the API is unavailable instead of leaving a blank page.
     $('#login').hidden = false;
     $('#app').hidden = true;
     try {
-      const response = await fetch('api.php?a=me');
+      const response = await fetch('/api/admin?a=me');
       const me = await response.json();
       if (!response.ok || !me.csrf) throw new Error('API unavailable');
       csrf = me.csrf;
@@ -44,7 +44,7 @@
         $('#le').textContent = '';
       }
     } catch {
-      $('#le').textContent = 'Le serveur ne répond pas. Vérifiez que PHP est actif et que le mot de passe administrateur est configuré.';
+      $('#le').textContent = 'Le serveur ne répond pas. Vérifiez que Node est lancé (npm start) et que le fichier .env est configuré.';
     }
   }
 

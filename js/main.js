@@ -2,10 +2,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---- Offres : chargées depuis data/offers.json (gérées par la page admin) ---- */
+  /* ---- Offres : chargées depuis le serveur Node (Firestore, gérées par la page admin) ---- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const wa = t => 'https://wa.me/905391118804?text=' + encodeURIComponent(t);
-  fetch('data/offers.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  fetch('/api/offers', { cache: 'no-cache' }).then(r => r.json()).then(d => {
     const tickets = $('#tickets');
     tickets.replaceChildren();
     if (d.tickets.length) {
@@ -71,7 +71,7 @@
   }).catch(() => {
     const message = document.createElement('p');
     message.className = 'none';
-    message.textContent = 'Offres indisponibles. Lancez le site via un serveur (ex. php -S localhost:8000).';
+    message.textContent = 'Offres indisponibles. Lancez le site via un serveur (npm start).';
     $('#tickets').replaceChildren(message);
   });
 
