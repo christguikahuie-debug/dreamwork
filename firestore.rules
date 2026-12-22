@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // L'adresse de l'administrateur : la même que dans Authentication.
+    function admin() {
+      return request.auth != null && request.auth.token.email == 'christguikahuie@gmail.com';
+    }
+    match /tickets/{id} { allow read: if true; allow write: if admin(); }
+    match /visas/{id}   { allow read: if true; allow write: if admin(); }
+    match /site/{id}    { allow read, write: if admin(); }
+  }
+}

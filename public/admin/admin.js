@@ -10,47 +10,34 @@
       fields: [['flag', 'Drapeau (emoji, ex. 🇵🇹)'], ['country', 'Pays'], ['price', 'Prix'], ['desc', 'Description', 'textarea']]
     }
   };
-  let csrf = '', tab = 'tickets', data = { tickets: [], visas: [] };
+  let tab = 'tickets', data = { tickets: [], visas: [] };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; setTimeout(() => t.hidden = true, 2500); };
   const userFacingFormError = () => 'Impossible d’enregistrer cet élément. Veuillez réessayer.';
 
-  async function api(a, body, extra = '') {
-    const opt = { method: 'POST', headers: { 'X-CSRF': csrf } };
-    if (body instanceof FormData) opt.body = body;
-    else if (body) { opt.body = JSON.stringify(body); opt.headers['Content-Type'] = 'application/json'; }
-    const r = await fetch('/api/admin?a=' + a + extra, opt);
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || 'Erreur');
-    return j;
-  }
+  const api = (a, body) => firebaseApi.appel(a, body);
 
   async function start() {
-    // Keep the login visible if the API is unavailable instead of leaving a blank page.
     $('#login').hidden = false;
     $('#app').hidden = true;
     try {
-      const response = await fetch('/api/admin?a=me');
-      const me = await response.json();
-      if (!response.ok || !me.csrf) throw new Error('API unavailable');
-      csrf = me.csrf;
-      if (me.auth) {
-        data = await api('list');
-        $('#login').hidden = true;
-        $('#app').hidden = false;
-        render();
-      } else {
-        $('#le').textContent = '';
-      }
-    } catch {
-      $('#le').textContent = 'Le serveur ne répond pas. Vérifiez que Node est lancé (npm start) et que le fichier .env est configuré.';
+      await firebaseApi.pret;
+      if (!firebase.auth().currentUser) return;
+      data = await api('list');
+      $('#login').hidden = true;
+      $('#app').hidden = false;
+      render();
+    } catch (e) {
+      console.error(e);
+      $('#le').textContent = 'Accès refusé ou Firebase indisponible.';
     }
   }
 
   $('#lf').onsubmit = async e => {
     e.preventDefault();
-    try { const r = await api('login', { username: $('#user').value.trim(), password: $('#pw').value }); csrf = r.csrf; $('#pw').value = ''; $('#le').textContent = ''; start(); }
+    $('#le').textContent = '';
+    try { await firebaseApi.connexion($('#user').value.trim(), $('#pw').value); $('#pw').value = ''; start(); }
     catch { $('#le').textContent = 'Identifiants invalides ou erreur de connexion.'; }
   };
   $('#out').onclick = async e => { e.preventDefault(); await api('logout'); start(); };
@@ -88,7 +75,7 @@
 
       if (tab === 'visas' && o.image) {
         const img = document.createElement('img');
-        img.src = '../' + o.image;
+        img.src = o.image.startsWith('data:') ? o.image : '../' + o.image;
         img.alt = '';
         row.append(img);
       }
@@ -198,7 +185,7 @@
 
       const current = document.createElement('small');
       current.id = 'cur';
-      current.textContent = item?.image ? 'Image actuelle : ' + item.image : '';
+      current.textContent = item?.image ? 'Une image est déjà enregistrée.' : '';
       f.append(current);
     }
 

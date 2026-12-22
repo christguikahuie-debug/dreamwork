@@ -2,10 +2,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---- Offres : chargées depuis le serveur Node (Firestore, gérées par la page admin) ---- */
+  /* ---- Offres : chargées depuis Firebase (Firestore, gérées par la page admin) ---- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const wa = t => 'https://wa.me/905391118804?text=' + encodeURIComponent(t);
-  fetch('/api/offers', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  window.chargerOffres().then(d => {
     const tickets = $('#tickets');
     tickets.replaceChildren();
     if (d.tickets.length) {
